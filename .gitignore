@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+hubspot.config.yml
+.vercel/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# downloaded models
+.cache/
+
+# reports
+backend/evals/report.md
+coverage/
+.coverage
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# browser test output
+frontend/test-results/
+frontend/playwright-report/
+
+# Vercel build output (scripts/vercel_build.py)
+backend/vercel_bundle/
