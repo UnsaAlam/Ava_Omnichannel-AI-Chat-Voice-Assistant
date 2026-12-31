@@ -39,13 +39,20 @@ export default function AccessGate({ children }: { children: ReactNode }) {
     else if (status !== 200) setError("Can't sign in right now. Please try again.");
   }
 
+  const field =
+    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
+
   return (
-    <form onSubmit={signIn} style={{ maxWidth: 320, margin: "15vh auto", display: "grid", gap: 12, padding: 16 }}>
-      <h1>Sign in</h1>
-      <input name="username" placeholder="Username" autoComplete="username" required />
-      <input name="password" type="password" placeholder="Password" autoComplete="current-password" required />
-      <button type="submit">Sign in</button>
-      {error && <p role="alert">{error}</p>}
-    </form>
+    <main className="flex min-h-full items-center justify-center bg-slate-50 p-4">
+      <form onSubmit={signIn} className="grid w-full max-w-sm gap-3 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <h1 className="mb-1 text-xl font-semibold text-slate-900">Sign in</h1>
+        <input className={field} name="username" placeholder="Username" autoComplete="username" required />
+        <input className={field} name="password" type="password" placeholder="Password" autoComplete="current-password" required />
+        <button type="submit" className="rounded-lg bg-teal-700 px-3 py-2 font-medium text-white hover:bg-teal-800">
+          Sign in
+        </button>
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      </form>
+    </main>
   );
 }
