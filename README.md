@@ -1,10 +1,21 @@
-# Consult Assistant
+# Ava_ Omnichannel AI Chat & Voice Assistant
 
 
 An AI assistant for an IT consulting firm, built with Claude Code and designed for Claude. It answers prospects
 and clients on the website and by phone, books discovery calls, handles client support, and helps consultants
 find internal knowledge. Staff run it from an admin dashboard. The included content is for "Acme IT Consulting", a fictional firm; the
 assistant is "Ava".
+
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Frontend | Next.js 15, React 19, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI, Pydantic, HTTPX |
+| AI | Groq or Anthropic models, FastEmbed embeddings, retrieval augmented generation |
+| Data and jobs | PostgreSQL with pgvector, Redis, QStash |
+| Voice and integrations | Twilio, HubSpot, Google Calendar and Gmail, Slack, Jira |
+| Testing and deployment | pytest, Playwright, Ruff, mypy, Docker Compose, Vercel |
 
 ## Architecture
 
