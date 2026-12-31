@@ -2,6 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +57,9 @@ class Settings(BaseSettings):
     # qstash = Upstash QStash calls /api/jobs/run (serverless hosting such as Vercel)
     # manual = nothing runs jobs automatically (tests)
     job_runner: str = "local"
-    public_api_url: str = ""               # this API's public address, for QStash callbacks
+    # This API's public address, for QStash callbacks. SERVICE_URL wins when both are set: some hosts treat a
+    # "PUBLIC_" name as browser-visible and restrict how it is stored.
+    public_api_url: str = Field("", validation_alias=AliasChoices("service_url", "public_api_url"))
     qstash_url: str = "https://qstash.upstash.io"
     qstash_token: str = ""
     qstash_current_signing_key: str = ""
