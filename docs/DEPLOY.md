@@ -140,8 +140,7 @@ Work through this before real customers use the assistant.
 - [ ] Keys made for testing are rotated, and none were ever committed (`git log -p | grep -i key` finds nothing).
 
 ## Privacy (GDPR)
-- [ ] On the firm's own website, use only the widget (`embed.js`); the showcase site in `frontend/src/app/page.tsx`
-  says Acme is a fictional firm.
+- [ ] On the firm's own website, use only the widget (`embed.js`).
 - [ ] Replace the starting privacy notice (`frontend/src/app/privacy/page.tsx`) with the firm's reviewed policy,
   and set the retention periods in the dashboard (Content and rules > Assistant rules, `privacy:`) to match it.
 - [ ] Data processing agreements in place with each processor that receives personal data: Anthropic,
